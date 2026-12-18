@@ -1,0 +1,72 @@
+---
+import "@styles/global.css";
+import { Font } from "astro:assets";
+
+interface Props {
+    name: string;
+    description: string;
+    noindex?: boolean;
+}
+
+const { name, description, noindex = false } = Astro.props;
+const canonicalURL = new URL(Astro.url.pathname, Astro.site).href;
+const ogImage = new URL("/og.png", Astro.site).href;
+const ogImageAlt = "Oskar Brząkała | Front-end Developer";
+const personJsonLd = JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "Person",
+    name: "Oskar Brząkała",
+    url: "https://wenyl.dev",
+    jobTitle: "Front-end Developer",
+    sameAs: [
+        "https://github.com/xwenyl",
+        "https://www.linkedin.com/in/o-brzakala",
+    ],
+});
+---
+
+<html lang="pl">
+    <head>
+        <meta charset="utf-8" />
+        <link rel="icon" href="/favicon.ico" sizes="any" />
+        <meta name="viewport" content="width=device-width" />
+        <meta name="generator" content={Astro.generator} />
+        <title>{name}</title>
+        <meta name="description" content={description} />
+        {noindex && <meta name="robots" content="noindex" />}
+        <link rel="canonical" href={canonicalURL} />
+        <meta name="theme-color" content="#100606" />
+
+        <meta property="og:type" content="website" />
+        <meta property="og:locale" content="pl_PL" />
+        <meta property="og:site_name" content="Oskar Brząkała" />
+        <meta property="og:title" content={name} />
+        <meta property="og:description" content={description} />
+        <meta property="og:url" content={canonicalURL} />
+        <meta property="og:image" content={ogImage} />
+        <meta property="og:image:type" content="image/png" />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta property="og:image:alt" content={ogImageAlt} />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content={name} />
+        <meta name="twitter:description" content={description} />
+        <meta name="twitter:image" content={ogImage} />
+        <meta name="twitter:image:alt" content={ogImageAlt} />
+
+        <script type="application/ld+json" set:html={personJsonLd} />
+        <Font cssVariable="--font-league-spartan" preload />
+        <Font cssVariable="--font-silkscreen" preload />
+    </head>
+    <body>
+        <a
+            href="#main"
+            class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-xl focus:bg-surface focus:px-4 focus:py-2 focus:text-ink"
+        >
+            Przejdź do treści
+        </a>
+        <div class="max-w-178 px-4 mx-auto w-full flex flex-col">
+            <slot />
+        </div>
+    </body>
+</html>

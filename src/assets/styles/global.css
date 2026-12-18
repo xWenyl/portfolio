@@ -1,0 +1,78 @@
+@import "tailwindcss";
+
+
+@theme {
+
+  --color-transparent: transparent;
+  --color-current: currentColor;
+  --color-inherit: inherit;
+  --color-background: #100606;
+  --color-surface: #1A0D0D;
+  --color-raised: #221111;
+  --color-line: #2A1A1A;
+  --color-line-strong: #3A2424;
+  --color-ink: #F5EFEF;
+  --color-ink-2: #C9B8BC;
+  --color-ink-3: #A89499;
+  --color-accent: #B1838D;
+
+  --container-content: 680px;
+  --default-transition-duration: 120ms;
+  --default-transition-timing-function: ease-out;
+}
+
+@theme inline {
+  --font-sans: var(--font-league-spartan);
+  --font-pixel: var(--font-silkscreen);
+}
+
+/*@media (width < 768px) {
+  :root {
+    --text-hero: 36px;
+    --text-h2: 28px;
+    --text-email: 20px;
+  }
+}*/
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    @apply bg-background;
+  }
+
+  body {
+    min-height: 100dvh;
+    @apply font-sans text-base/normal text-ink-2;
+  }
+
+  h1, h2, h3 {
+    @apply text-ink font-sans;
+  }
+
+  h1 {
+      @apply text-6xl font-semibold;
+  }
+
+  p { text-wrap: pretty; }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background-color: color-mix(in oklab, var(--color-accent) 40%, transparent);
+    color: var(--color-ink);
+  }
+}

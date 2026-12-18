@@ -1,0 +1,104 @@
+---
+import { getProjects } from "@lib/projects";
+import { getTechHref } from "@data/stack";
+import PageLink from "@components/PageLink.astro";
+import Chip from "@components/Chip.astro";
+
+const commercial = await getProjects("commercial");
+const personal = await getProjects("personal");
+---
+
+<section class="flex flex-col gap-8 py-10" aria-labelledby="projekty">
+    <h2 id="projekty" class="font-semibold text-4xl/tight text-ink">
+        Projekty
+    </h2>
+    <div class="flex flex-col gap-4">
+        <h3 class="font-pixel text-xs text-ink-3">Komercyjne</h3>
+        <div class="flex flex-col divide-y divide-line">
+            {commercial.map((project) => (
+                <div class="group relative flex flex-col gap-0 py-6 first:pt-0 last:pb-0 md:flex-row md:items-center md:justify-between md:gap-4">
+                    <div class="flex flex-col w-fit gap-1">
+                        <h4 class="text-xl/tight text-ink font-semibold">
+                            {project.data.title}
+                        </h4>
+                        <div class="flex">
+                            <div class="text-sm/normal text-ink-3 flex gap-2">
+                                <span>{project.data.category}</span>
+                                <span>·</span>
+                                <span>{project.data.year}</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    {project.data.url && (
+                        <PageLink
+                            href={project.data.url}
+                            icon="open"
+                            external
+                            iconPos="after"
+                            class="group-hover:text-ink after:absolute after:inset-0 after:content-['']"
+                        >
+                            {project.data.domain}
+                        </PageLink>
+                    )}
+                </div>
+            ))}
+        </div>
+    </div>
+
+    {personal.length > 0 && (
+        <div class:list={["flex flex-col gap-4", commercial.length > 0 && "pt-4"]}>
+            <h3 class="font-pixel text-xs text-ink-3">Personalne</h3>
+            <div class="flex flex-col gap-4">
+                {personal.map((project) => {
+                    const href = project.data.url ?? project.data.repo;
+                    return (
+                        <article class="group relative grid md:grid-cols-[260px_1fr] min-h-60 bg-surface border border-surface rounded-xl overflow-clip transition-colors hover:border-line-strong">
+                            <div class="bg-raised min-h-40"></div>
+
+                            <div class="flex flex-col gap-1 p-5 md:p-8 justify-between">
+                                <div class="flex flex-col gap-2">
+                                    <h4 class="text-xl/tight text-ink font-semibold">
+                                        {project.data.title}
+                                    </h4>
+
+                                    <span>{project.data.category}</span>
+                                </div>
+                                <div class="flex flex-col gap-2">
+                                    <ul class="flex flex-wrap gap-2">
+                                        {project.data.stack.map((item) => {
+                                            const techHref = getTechHref(item);
+                                            return (
+                                                <li
+                                                    class:list={[
+                                                        techHref && "relative z-10",
+                                                    ]}
+                                                >
+                                                    <Chip href={techHref}>
+                                                        {item}
+                                                    </Chip>
+                                                </li>
+                                            );
+                                        })}
+                                    </ul>
+
+                                    {href && (
+                                        <PageLink
+                                            href={href}
+                                            icon="open"
+                                            external={href.startsWith("http")}
+                                            iconPos="after"
+                                            class="group-hover:text-ink after:absolute after:inset-0 after:content-['']"
+                                        >
+                                            Zobacz projekt
+                                        </PageLink>
+                                    )}
+                                </div>
+                            </div>
+                        </article>
+                    );
+                })}
+            </div>
+        </div>
+    )}
+</section>

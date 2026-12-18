@@ -1,0 +1,20 @@
+---
+import { facts } from "@data/about";
+---
+
+<section
+    class="flex flex-col gap-8 py-10 border-t border-line"
+    aria-labelledby="o-mnie"
+>
+    <h2 id="o-mnie" class="sr-only">
+        O mnie
+    </h2>
+    <dl class="flex flex-col divide-y divide-line border-line md:flex-row md:gap-4 md:divide-y-0">
+        {facts.map((fact) => (
+            <div class="flex flex-col gap-1 py-4 first:pt-0 last:pb-0 md:flex-1 md:border-l md:border-line md:py-0 md:pl-4 md:first:border-l-0 md:first:pl-0">
+                <dt class="font-pixel text-xs text-ink-3">{fact.label}</dt>
+                <dd class="text-base font-medium text-ink">{fact.value}</dd>
+            </div>
+        ))}
+    </dl>
+</section>

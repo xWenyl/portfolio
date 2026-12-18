@@ -1,0 +1,30 @@
+---
+interface Props {
+    href?: string;
+    external?: boolean;
+    class?: string;
+}
+
+const { href, external = true, class: className } = Astro.props;
+
+const base =
+    "inline-flex items-center rounded-full border border-line px-4 py-2 text-sm text-ink-2";
+const interactive =
+    "transition-colors hover:border-line-strong hover:bg-raised hover:text-ink";
+---
+
+{href ? (
+    <a
+        href={href}
+        class:list={[base, interactive, className]}
+        target={external ? "_blank" : undefined}
+        rel={external ? "noopener noreferrer" : undefined}
+    >
+        <slot />
+        {external && <span class="sr-only">(otwiera się w nowej karcie)</span>}
+    </a>
+) : (
+    <span class:list={[base, className]}>
+        <slot />
+    </span>
+)}

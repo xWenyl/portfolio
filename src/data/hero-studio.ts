@@ -1,0 +1,42 @@
+export const heroStudioInput = {
+    aspectRatio: "21:9",
+    style: "dots",
+    cellSize: 6,
+    colorMode: "accent",
+    ink: "#b1838d",
+    crop: { x: 0.5, y: 0.5, zoom: 1, rotation: 0 },
+    backdrop: {
+        mode: "transparent",
+        color: "#0c0d0b",
+        color2: "#1d1d1b",
+        blur: 14,
+        opacity: 1,
+    },
+    color: {
+        brightness: 0.15,
+        contrast: 1.25,
+        saturation: 1.2,
+        grayscale: 0,
+        tint: "#b1838d",
+        amount: 0,
+        blend: "color-burn",
+        denoise: 0,
+        levels: "auto",
+    },
+    lights: [
+        {
+            x: 0.65,
+            y: 0.4,
+            radius: 0.22,
+            intensity: 0.5,
+            color: "#ffffff",
+        },
+    ],
+    motion: { type: "relight", speed: 1.5, amount: 1 },
+    hover: {
+        effect: "smudge",
+        strength: 0.45,
+        radius: 0.35,
+        edgeSafe: false,
+    },
+};

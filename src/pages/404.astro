@@ -1,0 +1,34 @@
+---
+import BaseLayout from "@layouts/BaseLayout.astro";
+import PageLink from "@components/PageLink.astro";
+import NotFoundBackground from "@components/NotFoundBackground.svelte";
+---
+
+<BaseLayout
+    name="404 — Oskar Brząkała"
+    description="Nie znaleziono strony."
+    noindex
+>
+    <NotFoundBackground client:only="svelte" />
+
+    <main
+        id="main"
+        tabindex="-1"
+        class="pointer-events-none relative z-10 flex min-h-dvh flex-col justify-center outline-none"
+    >
+        <section
+            id="not-found-content"
+            class="pointer-events-auto flex flex-col gap-4 items-center"
+            aria-labelledby="not-found"
+        >
+            <p class="font-pixel text-center uppercase text-ink-3">Error 404</p>
+            <h1 id="not-found" class="text-center text-5xl md:text-6xl">
+                Nie znaleziono strony
+            </h1>
+
+            <PageLink href="/" class="mt-2">
+                Wróć na stronę główną
+            </PageLink>
+        </section>
+    </main>
+</BaseLayout>

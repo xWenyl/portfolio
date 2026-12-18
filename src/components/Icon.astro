@@ -1,0 +1,19 @@
+---
+import { icons, type IconName } from "@data/icons";
+
+interface Props {
+    name: IconName;
+    class?: string;
+}
+
+const { name, class: className } = Astro.props;
+---
+
+<span
+    aria-hidden="true"
+    class:list={[
+        "inline-block shrink-0 [&>svg]:block [&>svg]:size-full size-4",
+        className,
+    ]}
+    set:html={icons[name]}
+/>

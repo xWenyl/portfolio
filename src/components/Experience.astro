@@ -1,0 +1,55 @@
+---
+import { getCollection } from "astro:content";
+import { techGroups } from "@data/stack";
+import Chip from "@components/Chip.astro";
+import Icon from "@components/Icon.astro";
+
+const experience = (await getCollection("experience")).sort(
+    (a, b) => a.data.order - b.data.order,
+);
+---
+
+<section class="flex flex-col gap-8 py-10" aria-labelledby="doswiadczenie">
+    <h2 id="doswiadczenie" class="font-semibold text-4xl/tight text-ink">
+        Doświadczenie
+    </h2>
+    <div class="flex flex-col divide-y divide-line">
+        {experience.map((position) => (
+            <article class="flex flex-col gap-2 py-6 first:pt-0 last:pb-0">
+                <h3 class="text-xl/tight text-ink font-semibold">
+                    {position.data.role}
+                </h3>
+                <div class="text-sm/normal text-ink-3 flex gap-1">
+                    <span>{position.data.company}</span>
+                    <span>·</span>
+                    <span>
+                        {position.data.start} - {position.data.end ?? "obecnie"}
+                    </span>
+                </div>
+                <ul class="flex list-disc flex-col gap-2 pl-5 text-ink-2 marker:text-accent">
+                    {position.data.summary.map((item) => (
+                        <li>{item}</li>
+                    ))}
+                </ul>
+            </article>
+        ))}
+    </div>
+
+    <div class="flex flex-col gap-6 border-t border-line pt-8">
+        {techGroups.map((group) => (
+            <div class="flex flex-col gap-4">
+                <h3 class="flex items-center gap-2 font-pixel text-xs uppercase text-ink-3">
+                    <Icon name={group.icon} />
+                    {group.label}
+                </h3>
+                <ul class="flex flex-wrap gap-2">
+                    {group.items.map((item) => (
+                        <li>
+                            <Chip href={item.href}>{item.label}</Chip>
+                        </li>
+                    ))}
+                </ul>
+            </div>
+        ))}
+    </div>
+</section>

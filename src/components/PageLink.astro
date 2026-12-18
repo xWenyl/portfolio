@@ -1,0 +1,46 @@
+---
+import Icon from "@components/Icon.astro";
+import type { IconName } from "@data/icons";
+
+interface Props {
+    href: string;
+    variant?: "accent" | "footer";
+    icon?: IconName;
+    iconPos?: "before" | "after";
+    external?: boolean;
+    class?: string;
+}
+
+const {
+    href,
+    variant = "accent",
+    icon,
+    iconPos = "before",
+    external = false,
+    class: className,
+} = Astro.props;
+
+const variants = {
+    accent: "text-accent hover:text-ink",
+    footer: "text-ink hover:text-accent",
+};
+
+let iconColor = variant === "footer" ? "text-accent" : "";
+---
+
+<a
+    href={href}
+    class:list={[
+        "inline-flex items-center gap-2 text-base font-medium py-1 w-fit",
+        "transition-colors hover:underline hover:decoration-1 hover:underline-offset-4",
+        variants[variant],
+        className,
+        iconPos === "after" ? "flex-row-reverse" : "",
+    ]}
+    target={external ? "_blank" : undefined}
+    rel={external ? "noopener noreferrer" : undefined}
+>
+    {icon && <Icon name={icon} class={iconColor} />}
+    <slot />
+    {external && <span class="sr-only">(otwiera się w nowej karcie)</span>}
+</a>

@@ -1,0 +1,38 @@
+---
+import { links } from "@data/links";
+import PageLink from "@components/PageLink.astro";
+import HeroCanvas from "@components/HeroCanvas.svelte";
+---
+
+<section class="pt-[170px] pb-10 md:pt-95">
+    <div
+        aria-hidden="true"
+
+        class="absolute inset-x-0 top-0 h-[170px] overflow-hidden bg-surface md:h-105"
+    >
+        <HeroCanvas client:only="svelte" />
+        <div class="pointer-events-none absolute inset-x-0 bottom-0 h-[100px] bg-linear-to-b from-transparent to-background"></div>
+    </div>
+
+    <div class="flex flex-col gap-4 md:pt-10">
+        <div class="flex flex-col gap-1">
+            <h1 class="text-5xl md:text-6xl">Oskar Brząkała</h1>
+            <p class="font-pixel text-xs text-ink-3">Front-end developer</p>
+        </div>
+        <p>
+            Web Developer z 4-letnim doświadczeniem w tworzeniu stron, sklepów i
+            aplikacji internetowych. Stale rozwijam swoje umiejętności, poznając
+            nowe technologie i narzędzia. Aktywnie śledzę rozwój sztucznej
+            inteligencji, testuję nowe rozwiązania i wykorzystuję agentów AI,
+            aby usprawniać codzienną pracę.
+        </p>
+
+        <div class="flex flex-col">
+            {links.map((l) => (
+                <PageLink href={l.href} icon={l.icon} external={l.external}>
+                    {l.label}
+                </PageLink>
+            ))}
+        </div>
+    </div>
+</section>
